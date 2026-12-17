@@ -6,3 +6,4 @@ Motor de historiales clínicos de la veterinaria Patitas (Envigado), con estruct
 
     node pruebas/nodos.js
     node pruebas/lista.js
+    node pruebas/edicion.js

@@ -83,3 +83,40 @@ En todos los casos `tamanio` aumenta en 1.
 | aArreglo | O(n) | Recorre la lista y guarda cada dato |
 | estaVacia | O(1) | Solo revisa `cabeza` |
 | obtenerTamanio | O(1) | Devuelve `tamanio` sin contar |
+
+## MiniReto 3: Corregir el historial sin romper la cadena
+
+### Dibujos de eliminación
+
+```
+1. Eliminar la cabeza (A)
+   antes:    cabeza --> [A] --> [B] --> [C] <-- cola
+   después:  cabeza --> [B] --> [C] <-- cola
+   cambia:   cabeza = A.siguiente
+
+2. Eliminar un nodo intermedio (B)
+   antes:    cabeza --> [A] --> [B] --> [C] <-- cola
+   después:  cabeza --> [A] --> [C] <-- cola
+   cambia:   anterior.siguiente = B.siguiente  (A apunta a C)
+
+3. Eliminar la cola (C)
+   antes:    cabeza --> [A] --> [B] --> [C] <-- cola
+   después:  cabeza --> [A] --> [B] --> null
+                                 ^
+                                cola
+   cambia:   anterior.siguiente = null y cola = anterior
+```
+
+Casos especiales: si la lista tiene un solo nodo, `cabeza` y `cola` pasan a `null`. Si la lista está vacía o el dato no existe, no se cambia nada y devuelve `null`.
+
+### Complejidad
+
+| Método | Complejidad | Por qué |
+|---|---|---|
+| buscar | O(n) | En el peor caso revisa todos los nodos |
+| insertarDespuesDe | O(n) | Hay que encontrar el nodo; cambiar las flechas es O(1) |
+| eliminar | O(n) | Hay que encontrar el nodo; cambiar las flechas es O(1) |
+
+### ¿Por qué eliminar la cola requiere recorrer la lista?
+
+Al eliminar la cola, la nueva cola es el nodo anterior. En una lista simplemente enlazada cada nodo solo apunta al siguiente, así que desde la cola no se puede retroceder. Para llegar al anterior hay que empezar en la cabeza y avanzar hasta el penúltimo nodo, que cuesta O(n).
