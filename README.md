@@ -5,3 +5,4 @@ Motor de historiales clínicos de la veterinaria Patitas (Envigado), con estruct
 ## Cómo ejecutar
 
     node pruebas/nodos.js
+    node pruebas/lista.js
