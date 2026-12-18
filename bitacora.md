@@ -120,3 +120,21 @@ Casos especiales: si la lista tiene un solo nodo, `cabeza` y `cola` pasan a `nul
 ### ¿Por qué eliminar la cola requiere recorrer la lista?
 
 Al eliminar la cola, la nueva cola es el nodo anterior. En una lista simplemente enlazada cada nodo solo apunta al siguiente, así que desde la cola no se puede retroceder. Para llegar al anterior hay que empezar en la cabeza y avanzar hasta el penúltimo nodo, que cuesta O(n).
+
+## MiniReto 4: Patitas v0.1
+
+`RegistroClinico` guarda un `Map` donde la clave es la mascota y el valor es su `ListaEnlazada`. Si la mascota no tiene historial, `registrarAtencion` lo crea y agrega la atención al final.
+
+La última vacunación se busca con `buscar`, sin usar índices. Si no hay ninguna, el reporte dice "sin registro".
+
+### Lista enlazada vs. arreglo
+
+| Operación | ListaEnlazada | Arreglo | Por qué |
+|---|---|---|---|
+| Agregar al final | O(1) | O(1) | La lista usa `cola`; el arreglo usa `push` |
+| Agregar al inicio | O(1) | O(n) | La lista cambia `cabeza`; el arreglo corre todos los elementos |
+| Acceder a la atención número k | O(n) | O(1) | La lista debe avanzar k nodos; el arreglo va directo al índice |
+| Buscar | O(n) | O(n) | Las dos revisan elemento por elemento |
+| Eliminar la primera | O(1) | O(n) | La lista mueve `cabeza`; el arreglo corre todos los elementos |
+
+Conviene la lista cuando hay muchas inserciones y eliminaciones al inicio. Conviene el arreglo cuando se accede mucho por posición.
