@@ -138,3 +138,48 @@ La última vacunación se busca con `buscar`, sin usar índices. Si no hay ningu
 | Eliminar la primera | O(1) | O(n) | La lista mueve `cabeza`; el arreglo corre todos los elementos |
 
 Conviene la lista cuando hay muchas inserciones y eliminaciones al inicio. Conviene el arreglo cuando se accede mucho por posición.
+
+## MiniReto 5: La sala de espera, una cola de turnos
+
+### Dibujo
+
+Se encolan Lola, Toby y Mía, y se desencola una vez.
+
+```
+Después de encolar a Lola, Toby y Mía
+frente                         final
+  |                              |
+  v                              v
+[Lola | *] --> [Toby | *] --> [Mía | *] --> null
+
+Después de desencolar una vez (sale Lola)
+          frente               final
+            |                    |
+            v                    v
+          [Toby | *] --> [Mía | *] --> null
+```
+
+Al desencolar solo cambia `frente`. Al encolar solo cambian `final.siguiente` y `final`. Si la cola queda vacía, `frente` y `final` pasan a `null`.
+
+### Medición con 100.000 turnos
+
+Se ejecutó `node pruebas/comparar.js` tres veces.
+
+| Operación | Cola con nodos | Arreglo |
+|---|---|---|
+| Encolar 100.000 turnos | 15 a 18 ms | 4 a 5 ms (`push`) |
+| Desencolar 100.000 turnos | 2 ms | 600 ms (`shift`) |
+
+### Complejidad
+
+| Operación | Cola con nodos | Arreglo con push y shift |
+|---|---|---|
+| Encolar | O(1) | O(1) |
+| Desencolar | O(1) | O(n) |
+| Ver el frente | O(1) | O(1) |
+
+### Explicación
+
+En la cola, desencolar solo mueve la referencia `frente` al siguiente nodo, sin importar cuántos turnos haya. En el arreglo, `shift()` saca el primer elemento y corre todos los demás una posición, así que el trabajo crece con la cantidad de elementos. Por eso con 100.000 turnos el arreglo tardó unas 300 veces más.
+
+Encolar con nodos fue más lento que `push` porque hay que crear un objeto `Nodo` por cada turno. Aun así las dos son O(1): el tiempo por turno no crece con el tamaño de la cola.
