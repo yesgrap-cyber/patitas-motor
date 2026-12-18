@@ -183,3 +183,36 @@ Se ejecutó `node pruebas/comparar.js` tres veces.
 En la cola, desencolar solo mueve la referencia `frente` al siguiente nodo, sin importar cuántos turnos haya. En el arreglo, `shift()` saca el primer elemento y corre todos los demás una posición, así que el trabajo crece con la cantidad de elementos. Por eso con 100.000 turnos el arreglo tardó unas 300 veces más.
 
 Encolar con nodos fue más lento que `push` porque hay que crear un objeto `Nodo` por cada turno. Aun así las dos son O(1): el tiempo por turno no crece con el tamaño de la cola.
+
+## MiniReto 6: Urgencias primero
+
+Las horas se manejan en minutos desde la medianoche (8:00 son 480). Cada atención dura 20 minutos y hay un solo consultorio.
+
+### Cálculo manual
+
+| Se libera a las | Ya llegaron y esperan | Se atiende | Empieza | Espera |
+|---|---|---|---|---|
+| 8:00 | Toby | Toby | 8:00 | 0 |
+| 8:20 | Max, Luna (urgencia), Simón | Luna | 8:20 | 10 |
+| 8:40 | Max, Simón, Kira (urgencia), Nala | Kira | 8:40 | 15 |
+| 9:00 | Max, Simón, Nala, Rocky (urgencia) | Rocky | 9:00 | 0 |
+| 9:20 | Max, Simón, Nala | Max | 9:20 | 75 |
+| 9:40 | Simón, Nala | Simón | 9:40 | 80 |
+| 10:00 | Nala | Nala | 10:00 | 80 |
+
+Orden de atención: Toby, Luna, Kira, Rocky, Max, Simón, Nala.
+
+- Espera promedio de urgencias: (10 + 15 + 0) / 3 = 8,33 minutos.
+- Espera promedio de generales: (0 + 75 + 80 + 80) / 4 = 58,75 minutos.
+
+Rocky llega a las 9:00, justo cuando el consultorio se libera. Por eso la simulación registra primero todas las llegadas con hora menor o igual a la actual y después llama al siguiente.
+
+### Resultado del programa
+
+`node src/simulacion.js` dio el mismo orden, las mismas horas de atención y las mismas esperas. Los promedios dieron 8,33 y 58,75 minutos. Coincidió con el cálculo manual a la primera, así que no hubo errores que documentar.
+
+### Verificación de las reglas
+
+- Nadie se atiende antes de su hora de llegada: la espera nunca es negativa.
+- Ninguna consulta general se atiende con una urgencia esperando: Max, Simón y Nala esperaron hasta que no quedaron urgencias.
+- Dentro de cada tipo se respeta el orden de llegada: urgencias Luna, Kira, Rocky; generales Toby, Max, Simón, Nala.

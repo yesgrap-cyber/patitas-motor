@@ -5,6 +5,7 @@ Motor v0.1 de historiales clínicos de la veterinaria Patitas (Envigado). Guarda
 ## Cómo ejecutar
 
     node src/reporte.js
+    node src/simulacion.js
 
 ## Pruebas
 
@@ -19,6 +20,7 @@ Motor v0.1 de historiales clínicos de la veterinaria Patitas (Envigado). Guarda
 - `Nodo`: guarda una atención y la referencia al siguiente nodo.
 - `ListaEnlazada`: historial de una mascota, con `cabeza`, `cola` y `tamanio`.
 - `Cola`: sala de espera FIFO, con `frente` y `final`.
+- `Recepcion`: dos colas, urgencias y generales, con las urgencias primero.
 - `RegistroClinico`: un `Map` con un historial por mascota.
 
 Ver también `bitacora.md`.
