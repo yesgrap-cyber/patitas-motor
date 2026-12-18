@@ -333,3 +333,48 @@ Cirugías no tiene servicios propios y tiene dos subcategorías: Esterilización
 | 6 | (vacía) | Cirugías devuelve 3 |
 
 Las llamadas se apilan al bajar y los resultados se combinan al volver, igual que en la pila del Día 2.
+
+## MiniReto 10: Buscar en profundidad, rutas y paquetes
+
+### Diseño de cada función
+
+| Función | Caso base | Reducción | Combinación |
+|---|---|---|---|
+| buscarServicio | Encuentra el nombre en los servicios de la categoría y lo devuelve. Si no hay subcategorías y no está, devuelve `null` | Se busca en cada subcategoría | Si una subcategoría lo encuentra, se devuelve de inmediato y no se sigue buscando (retorno temprano) |
+| rutaDeServicio | Encuentra el nombre en la categoría: devuelve `[categoria, servicio]`. Si no existe, `null` | Se busca en cada subcategoría | Al volver, se pone el nombre de la categoría delante de la ruta que llegó |
+| sumarServicios (auxiliar de precioPaquete) | Una categoría sin subcategorías: suma solo sus servicios | Se llama con cada subcategoría | Sus servicios más la suma de cada subcategoría |
+| precioPaquete | No es recursiva: llama a `sumarServicios` | | Aplica el descuento del 10 % una sola vez, al final |
+| serviciosEnRango | Una categoría sin subcategorías: devuelve sus servicios dentro del rango | Se llama con cada subcategoría | Une los servicios propios con los que devuelve cada subcategoría |
+
+La ruta se arma al volver de la recursión. Con Gata: Esterilización devuelve `["Esterilización", "Gata"]`, Cirugías le agrega su nombre y Patitas el suyo, y queda `["Patitas", "Cirugías", "Esterilización", "Gata"]`.
+
+El descuento está separado en `precioPaquete` para que la función recursiva solo sume.
+
+### Pruebas
+
+| Función | Primer nivel (Rabia) | Más profundo (Gata) | Inexistente (Peluquería) |
+|---|---|---|---|
+| buscarServicio | Rabia, 45.000 | Gata, 280.000 | null |
+| rutaDeServicio | Patitas, Vacunas, Rabia | Patitas, Cirugías, Esterilización, Gata | null |
+
+| Otras pruebas | Resultado |
+|---|---|
+| precioPaquete de Cirugías | 702.000 (780.000 menos el 10 %) |
+| precioPaquete de Vacunas | 117.000 |
+| precioPaquete de una categoría vacía | 0 |
+| serviciosEnRango de 80.000 a 150.000 | Consulta a domicilio, Dermatología, Cardiología, Con anestesia y Triple felina |
+| serviciosEnRango sin servicios en el rango | Arreglo vacío |
+
+Para comprobar el retorno temprano, usé una categoría de prueba con una propiedad que lanza un error si alguien la lee. `buscarServicio` encontró el servicio antes de llegar a ella y no hubo error.
+
+### El error más común: descuento en cada llamada recursiva
+
+Si `precioPaquete` aplicara el 10 % dentro de la función recursiva, cada categoría descontaría su propio total y el de sus subcategorías ya descontado:
+
+| Paso | Cálculo | Resultado |
+|---|---|---|
+| Esterilización | (280.000 + 350.000) × 0,9 = 630.000 × 0,9 | 567.000 |
+| Limpieza dental | 150.000 × 0,9 | 135.000 |
+| Cirugías | (567.000 + 135.000) × 0,9 = 702.000 × 0,9 | 631.800 |
+
+El resultado incorrecto es 631.800 en vez de 702.000. Es incorrecto porque cada servicio se descuenta dos veces: una en su subcategoría y otra en Cirugías. Con dos descuentos del 10 % queda en el 81 % del precio, o sea un descuento real del 19 % y no del 10 %. Entre más niveles tenga la categoría, más veces se repite. La corrección es sumar todo con una función recursiva y aplicar el descuento una sola vez al final.
