@@ -253,3 +253,42 @@ El tope de cada pila es el primero de la lista.
 | 8. rehacer | A, B, C | agregar C, agregar B, agregar A | (vacía) |
 
 En el paso 7, la acción nueva vació la pila de rehacer, por eso el paso 8 no tiene ningún efecto. `node pruebas/editor.js` dio el mismo historial y las mismas pilas, y la traza a mano coincidió.
+
+## MiniReto 8: Patitas v0.2, la recepción completa
+
+### Corrección del error de la recepcionista
+
+Cuando se atiende a Luna (8:20), la atención se registra por error en el historial de Kira. Se detecta el error y se corrige:
+
+| Paso | Historial de Kira | Historial de Luna | Pila de deshacer | Pila de rehacer |
+|---|---|---|---|---|
+| Registra la atención de Luna en Kira | Intoxicación | (no existe) | agregar Intoxicación, agregar Control de vacunas | (vacía) |
+| Deshacer | (vacío) | (no existe) | agregar Control de vacunas | agregar Intoxicación |
+| Registra la atención de Luna en Luna | (vacío) | Intoxicación | agregar Intoxicación, agregar Control de vacunas | (vacía) |
+
+Más tarde, a las 8:40, Kira recibe su propia atención (Herida en pata) en su historial, que quedó sin la atención de Luna.
+
+### Resultado de la mañana
+
+`node src/simulacion.js` corre la mañana completa sin errores. El orden, las horas y las esperas son los del cálculo manual del MiniReto 6, y los promedios siguen en 8,33 y 58,75 minutos. Las siete atenciones quedan registradas, cada una en el historial de su mascota. Al llamar al siguiente con la sala vacía, muestra un mensaje y no falla.
+
+### Estructuras del motor
+
+| Estructura | Principio | Uso en Patitas | Complejidad de sus operaciones principales |
+|---|---|---|---|
+| Nodo | (pieza básica) | Guarda un dato y la referencia al siguiente | Crearlo: O(1) |
+| ListaEnlazada | Secuencial | Historial clínico de cada mascota | agregarAlFinal y agregarAlInicio O(1); buscar, insertarDespuesDe, eliminar y recorrer O(n) |
+| Cola | FIFO | Sala de espera, una por tipo de turno | encolar y desencolar O(1) |
+| Pila | LIFO | Acciones para deshacer y rehacer | apilar y desapilar O(1) |
+| RegistroClinico | Índice por mascota | Un historial por cada mascota | registrarAtencion O(1) |
+| Recepcion | FIFO con prioridad | Dos colas: urgencias primero, luego generales | registrarLlegada y llamarSiguiente O(1) |
+| Editor | LIFO | Agregar y eliminar atenciones con dos pilas | agregar y rehacer una adición O(1); eliminar y deshacer una adición O(n) |
+
+En `Editor`, eliminar y deshacer una adición cuestan O(n) porque deben buscar el nodo en la lista.
+
+### Versiones
+
+| MiniRetos | Versión | Qué hice |
+|---|---|---|
+| 1 a 4 | v0.1 | Nodo, lista enlazada, registro clínico y reporte |
+| 5 a 8 | v0.2 | Cola, urgencias, pila con deshacer y rehacer, y simulación completa |

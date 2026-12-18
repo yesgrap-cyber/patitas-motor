@@ -1,4 +1,5 @@
 const Recepcion = require('./Recepcion');
+const Editor = require('./Editor');
 
 const hm = (horas, minutos) => horas * 60 + minutos;
 const hora = (minutos) => `${Math.floor(minutos / 60)}:${String(minutos % 60).padStart(2, '0')}`;
@@ -14,7 +15,19 @@ const llegadas = [
 ];
 
 const duracion = 20;
+const conError = 'Luna';
+const equivocada = 'Kira';
+
 const recepcion = new Recepcion();
+const editor = new Editor();
+
+const llamar = () => {
+  const turno = recepcion.llamarSiguiente();
+  if (turno === null) {
+    console.log('Sala vacía: no hay nadie para llamar');
+  }
+  return turno;
+};
 
 let tiempo = hm(8, 0);
 let proxima = 0;
@@ -30,12 +43,20 @@ while (atendidos < llegadas.length) {
     proxima++;
   }
 
-  const turno = recepcion.llamarSiguiente();
+  const turno = llamar();
   if (turno === null) {
     tiempo = llegadas[proxima].llegada;
   } else {
     const espera = tiempo - turno.llegada;
     console.log(`${turno.mascota.padEnd(6)} ${turno.tipo.padEnd(9)} llegó ${hora(turno.llegada)} | atención ${hora(tiempo)} | espera ${espera} min`);
+
+    const atencion = { motivo: turno.motivo, hora: hora(tiempo) };
+    if (turno.mascota === conError) {
+      editor.agregar(equivocada, atencion);
+      console.log(`Error: la atención de ${turno.mascota} quedó en el historial de ${equivocada}. Se deshace.`);
+      editor.deshacer();
+    }
+    editor.agregar(turno.mascota, atencion);
 
     if (turno.tipo === 'Urgencia') {
       sumaUrgencias += espera;
@@ -51,3 +72,13 @@ while (atendidos < llegadas.length) {
 
 console.log('Espera promedio urgencias:', (sumaUrgencias / cantidadUrgencias).toFixed(2), 'min');
 console.log('Espera promedio generales:', (sumaGenerales / cantidadGenerales).toFixed(2), 'min');
+
+let registradas = 0;
+for (const [mascota, historial] of editor.registro.historiales) {
+  const detalle = historial.aArreglo().map((a) => `${a.motivo} (${a.hora})`).join(', ');
+  console.log(`Historial de ${mascota}: ${detalle}`);
+  registradas += historial.tamanio;
+}
+console.log('Atenciones registradas:', registradas);
+
+llamar();
