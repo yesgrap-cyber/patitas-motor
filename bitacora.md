@@ -292,3 +292,44 @@ En `Editor`, eliminar y deshacer una adición cuestan O(n) porque deben buscar e
 |---|---|---|
 | 1 a 4 | v0.1 | Nodo, lista enlazada, registro clínico y reporte |
 | 5 a 8 | v0.2 | Cola, urgencias, pila con deshacer y rehacer, y simulación completa |
+
+## MiniReto 9: El catálogo de servicios anidado
+
+### Diseño de cada función
+
+| Función | Caso base | Reducción | Combinación |
+|---|---|---|---|
+| contarServicios | Una categoría sin subcategorías: el ciclo no entra y devuelve solo sus servicios | Cada subcategoría es una categoría más pequeña, con un nivel menos | Sus servicios más lo que cuenta cada subcategoría |
+| listarCatalogo | Una categoría sin subcategorías: imprime su nombre y sus servicios y termina | Se llama con cada subcategoría y `nivel + 1` | No devuelve nada: imprime el nombre, los servicios y luego las subcategorías con más sangría |
+| profundidad | Una categoría sin subcategorías: devuelve 1 | Se llama con cada subcategoría | 1 más la mayor profundidad entre sus subcategorías |
+
+El caso base es implícito: no hay un `if`. Cuando una categoría no tiene subcategorías, el `for...of` no entra y no se hace ninguna llamada recursiva.
+
+La sangría usa `' '.repeat(nivel * 2)`, con dos espacios por nivel.
+
+### Resultados
+
+| Prueba | Resultado |
+|---|---|
+| contarServicios del catálogo original | 9 |
+| profundidad del catálogo original | 3 |
+| contarServicios de Cirugías | 3 |
+| contarServicios con Oftalmología dentro de Especializada | 10 |
+| profundidad con Oftalmología | 4 |
+
+Al agregar Oftalmología, las tres funciones se actualizaron sin cambiar el código, porque la subcategoría nueva tiene la misma forma que las demás.
+
+### Traza de la pila de llamadas: contarServicios(Cirugías)
+
+Cirugías no tiene servicios propios y tiene dos subcategorías: Esterilización (2 servicios) y Limpieza dental (1 servicio). El tope de la pila es el último de la lista.
+
+| Paso | Pila de llamadas | Qué pasa |
+|---|---|---|
+| 1 | contarServicios(Cirugías) | `total = 0`, empieza el ciclo |
+| 2 | contarServicios(Cirugías), contarServicios(Esterilización) | `total = 2`, no tiene subcategorías |
+| 3 | contarServicios(Cirugías) | Esterilización devuelve 2, `total = 0 + 2 = 2` |
+| 4 | contarServicios(Cirugías), contarServicios(Limpieza dental) | `total = 1`, no tiene subcategorías |
+| 5 | contarServicios(Cirugías) | Limpieza dental devuelve 1, `total = 2 + 1 = 3` |
+| 6 | (vacía) | Cirugías devuelve 3 |
+
+Las llamadas se apilan al bajar y los resultados se combinan al volver, igual que en la pila del Día 2.

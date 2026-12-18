@@ -22,6 +22,7 @@ Motor v0.2 de la veterinaria Patitas (Envigado). Guarda el historial clínico de
     node pruebas/comparar.js
     node pruebas/pila.js
     node pruebas/editor.js
+    node pruebas/catalogo.js
 
 ## Estructuras
 
