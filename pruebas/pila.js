@@ -1,4 +1,4 @@
-const Pila = require('../src/Pila');
+const Pila = require('../src/estructuras/Pila');
 
 const pila = new Pila();
 console.log('Desapilar en pila vacía:', pila.desapilar(), '| tope:', pila.verTope());

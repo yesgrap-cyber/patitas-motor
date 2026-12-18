@@ -1,6 +1,6 @@
-const atenciones = require('../src/atenciones');
-const RegistroClinico = require('../src/RegistroClinico');
-const ListaEnlazada = require('../src/ListaEnlazada');
+const atenciones = require('../src/dominio/atenciones');
+const RegistroClinico = require('../src/dominio/RegistroClinico');
+const ListaEnlazada = require('../src/estructuras/ListaEnlazada');
 
 const registro = new RegistroClinico();
 for (const [mascota, fecha, motivo, veterinario, costo] of atenciones) {

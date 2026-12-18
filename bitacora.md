@@ -431,3 +431,39 @@ En este equipo el límite está cerca de 10.000 nodos, y puede cambiar en otro c
 | Costo total | Iterativa, con `recorrer` | Misma velocidad, usa O(1) de memoria y no se desborda con historiales largos |
 | Buscar | Iterativa, `buscar` | Igual que el costo total: no corre el riesgo de `RangeError` |
 | Imprimir al revés | Recursiva | La alternativa necesita un arreglo o una `Pila` extra, y un historial clínico tiene pocas atenciones, muy por debajo del límite. Si llegara a tener miles, habría que cambiarla por una versión con `Pila` |
+
+## MiniReto 12: Patitas v1.0, lanzamiento
+
+### Resumen de los 12 MiniRetos
+
+| MiniReto | Qué construí |
+|---|---|
+| 1. La consulta cero | La clase `Nodo` y el recorrido de una cadena de atenciones |
+| 2. El historial clínico como lista | `ListaEnlazada` con inserción al inicio y al final en O(1) |
+| 3. Corregir el historial | Buscar, insertar después de un nodo y eliminar, con los casos borde |
+| 4. Patitas v0.1 | `RegistroClinico` y el reporte de historiales |
+| 5. La sala de espera | `Cola` con nodos y su comparación con un arreglo |
+| 6. Urgencias primero | `Recepcion` con dos colas y la simulación de la mañana |
+| 7. Deshacer y rehacer | `Pila` y `Editor` con dos pilas |
+| 8. Patitas v0.2 | La simulación completa, con corrección de un error y la tabla de estructuras |
+| 9. El catálogo anidado | Contar, listar y medir la profundidad del catálogo con recursión |
+| 10. Rutas y paquetes | Búsqueda con ruta, precio de paquete y servicios en un rango |
+| 11. El historial recursivo | Operaciones recursivas sobre la lista y el desbordamiento de pila |
+| 12. Patitas v1.0 | Carpetas, `demo.js`, `pruebas/todo.js` y el README de producto |
+
+### Qué estructura elegí para cada problema
+
+| Problema | Estructura | Por qué |
+|---|---|---|
+| Historial de cada mascota | ListaEnlazada | Crece sin tamaño fijo y agregar al final es O(1) gracias a la cola |
+| Encontrar el historial de una mascota por su nombre | Map en `RegistroClinico` | Se llega directo por el nombre, sin recorrer |
+| Sala de espera | Cola | Se atiende en orden de llegada, y encolar y desencolar son O(1) |
+| Urgencias antes que consultas generales | Dos colas | Cada tipo respeta su orden de llegada y no hace falta ordenar |
+| Deshacer y rehacer | Dos pilas | Se revierte primero la última acción, que es el comportamiento de una pila |
+| Catálogo con categorías dentro de categorías | Recursión sobre objetos anidados | Cada subcategoría tiene la misma forma que el catálogo |
+| Ruta y paquete de un servicio | Recursión con retorno temprano y una función auxiliar | La ruta se arma al volver, y el descuento se aplica una sola vez |
+| Imprimir el historial al revés | Recursión | La pila de llamadas invierte el orden. Es la única operación recursiva oficial, porque un historial tiene pocas atenciones |
+
+### Organización final
+
+`src/estructuras/` tiene `Nodo`, `ListaEnlazada`, `Cola` y `Pila`. `src/dominio/` tiene `RegistroClinico`, `Recepcion`, `Editor`, el catálogo y los datos de las atenciones. En la raíz están `demo.js` y `pruebas/todo.js`.

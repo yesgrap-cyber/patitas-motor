@@ -1,4 +1,4 @@
-const Cola = require('../src/Cola');
+const Cola = require('../src/estructuras/Cola');
 
 const turnos = [
   { mascota: 'Lola', tutor: 'Ana Pérez', horaLlegada: '8:00', motivo: 'Vacunación' },

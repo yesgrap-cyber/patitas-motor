@@ -1,6 +1,6 @@
 const {
   catalogo, buscarServicio, rutaDeServicio, precioPaquete, serviciosEnRango,
-} = require('../src/catalogo');
+} = require('../src/dominio/catalogo');
 
 const verificar = (nombre, obtenido, esperado) => {
   const bien = JSON.stringify(obtenido) === JSON.stringify(esperado);

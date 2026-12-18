@@ -1,4 +1,4 @@
-const { catalogo, contarServicios, listarCatalogo, profundidad } = require('../src/catalogo');
+const { catalogo, contarServicios, listarCatalogo, profundidad } = require('../src/dominio/catalogo');
 
 const verificar = (nombre, obtenido, esperado) => {
   console.log(obtenido === esperado ? 'OK' : 'FALLA', nombre, obtenido);

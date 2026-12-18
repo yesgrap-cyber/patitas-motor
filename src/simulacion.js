@@ -1,5 +1,5 @@
-const Recepcion = require('./Recepcion');
-const Editor = require('./Editor');
+const Recepcion = require('./dominio/Recepcion');
+const Editor = require('./dominio/Editor');
 
 const hm = (horas, minutos) => horas * 60 + minutos;
 const hora = (minutos) => `${Math.floor(minutos / 60)}:${String(minutos % 60).padStart(2, '0')}`;
@@ -82,3 +82,5 @@ for (const [mascota, historial] of editor.registro.historiales) {
 console.log('Atenciones registradas:', registradas);
 
 llamar();
+
+module.exports = { editor };
