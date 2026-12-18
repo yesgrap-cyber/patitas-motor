@@ -216,3 +216,40 @@ Rocky llega a las 9:00, justo cuando el consultorio se libera. Por eso la simula
 - Nadie se atiende antes de su hora de llegada: la espera nunca es negativa.
 - Ninguna consulta general se atiende con una urgencia esperando: Max, Simón y Nala esperaron hasta que no quedaron urgencias.
 - Dentro de cada tipo se respeta el orden de llegada: urgencias Luna, Kira, Rocky; generales Toby, Max, Simón, Nala.
+
+## MiniReto 7: Deshacer y rehacer, la pila
+
+### Decisión: Pila con nodos
+
+La `Pila` se construye con nodos y no con un arreglo. Reutiliza la clase `Nodo`, igual que `Cola` y `ListaEnlazada`, y apilar y desapilar solo cambian la referencia `tope`. Con un arreglo (`push` y `pop`) también serían O(1), pero con nodos no hay que pensar en el tamaño del arreglo.
+
+| Operación | Complejidad | Por qué |
+|---|---|---|
+| apilar | O(1) | Crea un nodo y cambia `tope` |
+| desapilar | O(1) | Mueve `tope` al siguiente |
+| verTope | O(1) | Lee `tope` |
+| estaVacia | O(1) | Compara `tope` con `null` |
+| tamanio | O(1) | Devuelve `cantidad` |
+
+### Cómo funciona el editor
+
+Cada acción es un objeto con su `nombre`, `hacer` (aplicarla) y `revertir` (deshacerla). `ejecutar` la aplica, la apila en la pila de deshacer y vacía la pila de rehacer. `deshacer` desapila una acción, la revierte y la pasa a la pila de rehacer. `rehacer` hace el camino contrario. Si la pila está vacía, devuelven `false` y no hacen nada.
+
+Para revertir una eliminación en el mismo lugar, `eliminar` guarda el nodo anterior: si no había anterior, se vuelve a agregar al inicio, y si lo había, se inserta después de él.
+
+### Traza
+
+El tope de cada pila es el primero de la lista.
+
+| Paso | Historial | Pila de deshacer | Pila de rehacer |
+|---|---|---|---|
+| 1. agregar A | A | agregar A | (vacía) |
+| 2. agregar B | A, B | agregar B, agregar A | (vacía) |
+| 3. eliminar A | B | eliminar A, agregar B, agregar A | (vacía) |
+| 4. deshacer | A, B | agregar B, agregar A | eliminar A |
+| 5. deshacer | A | agregar A | agregar B, eliminar A |
+| 6. rehacer | A, B | agregar B, agregar A | eliminar A |
+| 7. agregar C | A, B, C | agregar C, agregar B, agregar A | (vacía) |
+| 8. rehacer | A, B, C | agregar C, agregar B, agregar A | (vacía) |
+
+En el paso 7, la acción nueva vació la pila de rehacer, por eso el paso 8 no tiene ningún efecto. `node pruebas/editor.js` dio el mismo historial y las mismas pilas, y la traza a mano coincidió.
