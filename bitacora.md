@@ -378,3 +378,56 @@ Si `precioPaquete` aplicara el 10 % dentro de la función recursiva, cada catego
 | Cirugías | (567.000 + 135.000) × 0,9 = 702.000 × 0,9 | 631.800 |
 
 El resultado incorrecto es 631.800 en vez de 702.000. Es incorrecto porque cada servicio se descuenta dos veces: una en su subcategoría y otra en Cirugías. Con dos descuentos del 10 % queda en el 81 % del precio, o sea un descuento real del 19 % y no del 10 %. Entre más niveles tenga la categoría, más veces se repite. La corrección es sumar todo con una función recursiva y aplicar el descuento una sola vez al final.
+
+## MiniReto 11: El historial, de forma recursiva
+
+### Una lista es un nodo seguido de otra lista más pequeña
+
+Cada método recursivo llama a una función auxiliar que recibe un nodo. El caso base es el nodo `null`.
+
+| Método | Caso base (nodo `null`) | Reducción | Combinación |
+|---|---|---|---|
+| tamanioRecursivo | 0 | Se pasa `nodo.siguiente` | 1 más el tamaño del resto |
+| costoTotalRecursivo | 0 | Se pasa `nodo.siguiente` | El costo del nodo más el costo del resto |
+| buscarRecursivo | `null` | Se pasa `nodo.siguiente` | Si el nodo cumple la condición, devuelve su dato; si no, lo que devuelva el resto |
+| imprimirAlReves | No hace nada | Se pasa `nodo.siguiente` | Primero llama al resto y después imprime el nodo |
+
+### Por qué la pila de llamadas imprime al revés
+
+`imprimirAlReves` llama primero al resto de la lista y solo después imprime su propio nodo. Así, cada nodo queda esperando en la pila de llamadas hasta que terminan los que vienen después. La última llamada es la del nodo más reciente: termina primero e imprime primero. Después regresa la anterior, y así hasta la cabeza. La pila es LIFO, así que invierte el orden sin usar un arreglo ni una `Pila` propia.
+
+### Comparación con las versiones iterativas
+
+Con los historiales de Lola, Toby y Mía, las versiones recursivas dieron el mismo tamaño, el mismo costo total (275.000, 265.000 y 280.000) y la misma búsqueda que `recorrer` y `buscar`. Con una lista vacía dan 0, 0 y `null`.
+
+### Desbordamiento de pila
+
+Se crearon listas con 1.000, 5.000 y 100.000 atenciones y se ejecutó `tamanioRecursivo()`:
+
+| Atenciones | Resultado |
+|---|---|
+| 1.000 | 1000 |
+| 5.000 | 5000 |
+| 100.000 | `RangeError: Maximum call stack size exceeded` |
+
+En este equipo el límite está cerca de 10.000 nodos, y puede cambiar en otro computador.
+
+**Causa:** cada llamada recursiva queda pendiente en la pila de llamadas hasta que termina la siguiente, así que con n nodos hay n llamadas guardadas al mismo tiempo. La pila tiene un tamaño máximo, y con 100.000 nodos se supera. Por eso la recursión sobre una lista cuesta O(n) de memoria, mientras que el ciclo usa O(1).
+
+### Tabla comparativa
+
+| Operación | Iterativa: tiempo | Iterativa: memoria | Recursiva: tiempo | Recursiva: memoria |
+|---|---|---|---|---|
+| Tamaño | O(n) al recorrer, O(1) con el contador `tamanio` | O(1) | O(n) | O(n) |
+| Costo total | O(n) | O(1) | O(n) | O(n) |
+| Buscar | O(n) | O(1) | O(n) | O(n) en el peor caso |
+| Imprimir al revés | O(n) | O(n), necesita un arreglo o una `Pila` | O(n) | O(n), la pila de llamadas |
+
+### Versión oficial de cada operación
+
+| Operación | Versión oficial | Justificación |
+|---|---|---|
+| Tamaño | Contador `tamanio` (`obtenerTamanio`) | Es O(1): no recorre nada. La recursiva es solo un ejercicio |
+| Costo total | Iterativa, con `recorrer` | Misma velocidad, usa O(1) de memoria y no se desborda con historiales largos |
+| Buscar | Iterativa, `buscar` | Igual que el costo total: no corre el riesgo de `RangeError` |
+| Imprimir al revés | Recursiva | La alternativa necesita un arreglo o una `Pila` extra, y un historial clínico tiene pocas atenciones, muy por debajo del límite. Si llegara a tener miles, habría que cambiarla por una versión con `Pila` |
